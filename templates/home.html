@@ -1,0 +1,137 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <!-- Search Bar / Button / Calendar -->
+    <div class="w-full">
+        <form method="POST" class="center-flex pt-2.5 md:pt-10 md:justify-start md:pl-20">
+            <input type="text" name="search_ticker" placeholder="Search Stock ..." class="input-field">
+            <button type="submit" class="btn">
+                <img src="{{ url_for('static', filename='images/search.png') }}" alt="Search" class="h-5 w-5">
+            </button>
+            <button type="button" class="btn rounded-r-md" onclick="document.getElementById('datePopup').classList.toggle('hidden')">
+                <img src="{{ url_for('static', filename='images/calendar.png') }}" alt=" " class="h-5 w-5">
+            </button>
+            <div id="datePopup" class="hidden absolute top-15 pointer border border-black calendar-col-div w-auto" style="min-width:200px;">
+                <div class="md:flex md:flex-row md:gap-2">
+                    <div>
+                        <label class="text-sm">Start Date:</label>
+                        <input type="date" name="start_date" class="input-dates">
+                    </div>
+                    <div>
+                        <label class="text-sm">End Date:</label>
+                        <input type="date" name="end_date" class="input-dates">
+                    </div>
+                </div>
+                <div class="flex justify-evenly gap-2 pt-2">
+                    <button type="button" id="datePopupApply" class="btn">Apply</button>
+                    <button type="button" id="datePopupClose" class="btn">Close</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Mobile. WIP -->
+    <div class="center-flex pt-5 sticky md:hidden">
+        {% if message %}
+            <p class="text-center text-red-700">
+                {{ message }}
+            </p>
+
+            {% else %}
+            <p class="text-start justify-between">
+                {{ ticker_display }}
+            </p>
+
+        {% endif %}
+    </div>
+
+    <!-- Charts -->
+    <div class="card card-h my-5 not-md:bg-transparent not-md:border-0 md:mx-20 md:grid md:grid-cols-5 md:gap-5">
+
+        <!-- Stock Info / Chart -->
+        <div class="w-full card-h col-span-3 flex flex-col not-md:gap-5">
+
+            <!-- Ticker -->
+            <div class="max-h-fit">
+                {% if message %}
+                    <p class="text-center text-red-600 pt-5 not-md:hidden">
+                        {{ message }}
+                    </p>
+
+                {% elif ticker_display %}
+                <div class="flex pb-2 text-xl not-md:hidden">
+                    {{ ticker_display }}
+                </div>                
+                {% endif %}
+            </div>
+
+            <!-- Candlestick/Volume Chart -->
+            <div class="card grow">
+                {% if message %}
+                <div class="center-items h-full">
+                    <p class="error-text">
+                        {{ message }}
+                    </p>
+                </div>
+
+                {% elif chart_candle %}
+                    {{ chart_candle | safe }}
+
+                {% endif %}
+            </div>
+            
+        </div>
+
+        <!-- Right Side -->
+        <div class="col-span-2 w-full gap-5 flex flex-col">
+            <!-- RSI -->
+            <div class="card flex-1">
+                {% if message %}
+                <div class="center-items h-full">
+                    <p class="error-text">
+                        {{ message }}
+                    </p>
+                </div>
+                    
+                {% elif chart_rsi %}
+                    {{ chart_rsi | safe }}
+
+                {% endif %}
+
+            </div>
+            <!-- MACD -->
+            <div class="card flex-1">
+                {% if message %}
+                <div class="center-items h-full">
+                    <p class="error-text">
+                        {{ message }}
+                    </p>
+                </div>
+
+                {% elif chart_macd %}
+                    {{ chart_macd | safe }}
+
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts EMA/SMA/Close -->
+    <div class="card md:min-h-50 md:mx-20 mb-5">
+        {% if message %}
+        <div class="center-items h-full">
+            <p class="error-text">
+                {{ message }}
+            </p>
+        </div>
+            
+        {% elif chart_ema_sma %}
+            {{ chart_ema_sma | safe }}
+
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

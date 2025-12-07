@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center">
+
+    <div class="center-flex p-15 md:p-20 md:pb-25">
+        <h1 class="text-2xl md:text-4xl">
+            Stock Viewer
+        </h1>
+    </div>
+
+    <div class="w-full">
+        <form method="POST" class="center-flex">
+            <input type="text" name="search_ticker" placeholder="Search Ticker ..." class="input-field">
+            <button type="submit" class="btn">
+                <img src="{{ url_for('static', filename='images/search.png') }}" alt="Search" class="h-5 w-5">
+            </button>
+            <button type="button" class="btn rounded-r-md" onclick="document.getElementById('datePopup').classList.toggle('hidden')">
+                <img src="{{ url_for('static', filename='images/calendar.png') }}" alt=" " class="h-5 w-5">
+            </button>
+            <div id="datePopup" class="hidden absolute translate-y-27 z-50 calendar-col-div" style="min-width:200px;">
+                <label class="text-sm">Start Date:</label>
+                <input type="date" name="start_date" class="input-dates">
+                <label class="text-sm">End Date:</label>
+                <input type="date" name="end_date" class="input-dates">
+                <div class="flex justify-evenly gap-2 pt-2">
+                    <button type="button" id="datePopupApply" class="btn">Apply</button>
+                    <button type="button" id="datePopupClose" class="btn">Close</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <div class="center-flex p-5 pt-5 text-center">
+        <p>Enter a stock ticker symbol to view stock information.</p>
+    </div>
+    
+</div>
+{% endblock %}

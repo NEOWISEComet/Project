@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@tailwind utilities;
+
+@layer components{
+    .card{
+        @apply bg-white rounded-md border border-black md:p-6 md:shadow-md;
+    }
+
+    .card-h{
+        @apply min-h-20 md:min-h-100;
+    }
+
+    .input-field{
+        @apply grow border border-black rounded-l-md px-4 py-2 max-w-1/2 focus:outline-0
+        md:focus:outline-2 md:focus:outline-emerald-600 md:max-w-1/3;
+    }
+
+    .input-dates{
+        @apply grow border border-black rounded-md px-4 py-2 max-w-fit focus:outline-0
+        md:focus:outline-2 md:focus:outline-emerald-600 md:max-w-fit;
+    }
+
+    .calendar-col-div{
+        @apply bg-white shadow-md p-3 mt-1 rounded flex flex-col gap-2 w-56;
+    }
+
+    .btn{
+        @apply bg-emerald-400 border border-black text-black px-4 py-2
+        md:hover:outline-2 md:hover:outline-emerald-600;
+    }
+
+    .center-flex{
+        @apply flex justify-center;
+    }
+
+    .center-items{
+        @apply flex justify-center items-center;
+    }
+
+    .error-text{
+        @apply text-center text-2xl text-red-600;
+    }
+
+    .bg-gradient{
+        @apply bg-linear-to-r from-emerald-400 to-blue-300 backdrop-opacity-50;
+    }
+
+
+}

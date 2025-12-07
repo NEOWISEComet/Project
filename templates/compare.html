@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div>
+    <div class="flex flex-col gap-5">
+        <!-- Search Bar / Button / Calendar -->
+        <div class="w-full">
+            <div class="center-flex pt-2.5 md:pt-10 md:justify-start md:pl-20">
+                <input id="tickerInput" type="text" placeholder="Search Stock ..." class="input-field">
+                <button id="addTicker" class="btn">
+                    <img src="{{ url_for('static', filename='images/add.png') }}" alt="Add" class="h-5 w-5">
+                </button>
+                <button type="button" class="btn" onclick="document.getElementById('datePopup').classList.toggle('hidden')">
+                    <img src="{{ url_for('static', filename='images/calendar.png') }}" alt=" " class="h-5 w-5">
+                </button>
+                <button id="load_chart" type="button" class="btn rounded-r-md">
+                    <img src="{{ url_for('static', filename='images/refresh.png') }}" alt="Load" class="h-5 w-5">
+                </button>
+                <input type="hidden" id="datePicker" name="datePicker">
+                <div id="datePopup" class="hidden absolute top-15 pointer border border-black calendar-col-div w-auto" style="min-width:200px;">
+                    <div class="md:flex md:flex-row md:gap-2">
+                        <div>
+                            <label class="text-sm">Start Date:</label>
+                            <input type="date" name="start_date" class="input-dates">
+                        </div>
+                        <div>
+                            <label class="text-sm">End Date:</label>
+                            <input type="date" name="end_date" class="input-dates">
+                        </div>
+                    </div>
+                    <div class="flex justify-evenly gap-2 pt-2">
+                        <button type="button" id="datePopupApply" class="btn">Apply</button>
+                        <button type="button" id="datePopupClose" class="btn">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Selected Stocks -->
+        <div class="card center-flex md:p-4! justify-start mx-20 w-fit">
+            <div id="chipContainer" class="flex flex-row gap-2 overflow-hidden whitespace-nowrap">
+                <div class="px-2 gap-2 bg-gray-400 rounded flex text-center overflow-hidden whitespace-nowrap text-ellipsis">
+                    No stocks selected
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts -->
+    <div class="card flex flex-col min-h-70 gap-5 my-5 bg-transparent not-md:bg-transparent not-md:border-0 md:mx-20">
+
+        <!-- Line Charts -->
+        <div class="card min-h-60 flex-1 w-full flex flex-row gap-5">
+
+            <div class="card w-1/4 flex flex-col gap-15">
+                <div class="rounded-md border border-black mx-2 md:p-2 md:shadow-md bg-emerald-400 h-fit
+                center-items">
+                    <div class="text-center">
+                        Line Chart Info
+                    </div>
+                </div>
+                <!-- Tickers -->
+                <div id="chipContainer-sub" class="flex flex-col items-center justify-center gap-2 h-1/2 overflow-y-auto p-4">
+                    {% for i in ticker_color_data %}
+                        <div class="flex items-center gap-2 min-w-35">
+                            <!-- Circle-->
+                            <span class="inline-block w-3 h-3 rounded-full"
+                                    style="background-color: {{ i.color }};"></span>
+
+                            <!-- Label -->
+                            <span class="px-2 py-1 rounded text-black"
+                                    style="color: {{ i.color }};">
+                                {{ i.ticker }}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <!-- Line Actual Chart -->
+            <div class="card w-3/4">
+                <div class="w-full card-h" id="price-chart">
+                    {{ price_chart|safe }}
+                </div>
+            </div>
+        </div>
+
+        <!-- Volume Chart -->
+         <div class="card min-h-70 flex-1 w-full flex flex-row gap-5">
+
+            <div class="card w-1/4 flex flex-col gap-5">
+                <div class="rounded-md border border-black mx-2 md:p-2 md:shadow-md bg-emerald-400 h-fit
+                center-items">
+                    <div class="text-center">
+                        Volume Chart Info
+                    </div>
+                </div>
+                <!-- Tickers -->
+                <div id="chipContainer-sub" class="flex flex-col items-center justify-center gap-2 h-1/2 overflow-y-auto p-4">
+                    {% for i in ticker_color_data %}
+                        <div class="flex items-center gap-2 min-w-35">
+                            <!-- Circle-->
+                            <span class="inline-block w-3 h-3 rounded-full"
+                                    style="background-color: {{ i.color }};"></span>
+
+                            <!-- Label -->
+                            <span class="px-2 py-1 rounded text-black"
+                                    style="color: {{ i.color }};">
+                                {{ i.ticker }}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Volume Actual Chart -->
+            <div class="card w-3/4">
+                <div class="w-full card-h" id="volume-chart">
+                    {{ volume_chart|safe }}
+                </div>
+            </div>
+         </div>
+    </div>
+    
+</div>
+
+
+
+
+
+{% endblock %}

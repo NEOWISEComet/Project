@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Viewer</title>
+    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <link rel="icon" href="{{ url_for('static', filename='images/logo-favicon.png') }}" type="image/x-icon">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+    <body class="bg-gradient">
+        <nav 
+        class="px-5 py-2.5 flex justify-between items-center fixed top-0 left-0 right-0 z-50 w-full md:px-20">
+        <!-- border-b-2 -->
+            <div>
+                <a href="{{ url_for('landing') }}">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="img"
+                    class="h-11 w-11 rounded-4xl">
+                </a>
+            </div>
+            <div class="space-x-5">
+                <a class="md:hover:text-blue-600"
+                href="{{ url_for('home') }}">Home</a>
+                <a class="md:hover:text-blue-600"
+                href="{{ url_for('compare') }}">Compare</a>
+            </div>
+        </nav>
+        
+        <main 
+        class="pt-16">
+            {% block content %}
+            <!-- Contents -->
+            {% endblock %}
+        </main>
+
+    </body>
+</html>
